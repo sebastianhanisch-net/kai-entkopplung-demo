@@ -92,6 +92,13 @@ def test_draufsicht_nennt_je_bauart_den_eigenen_beginn():
     assert len(texte) == 1 and texte[0].count(" nach ") == 1 and "abgespielt" not in texte[0]
 
 
+def test_igv_ist_den_bauarten_zugeordnet():
+    at = _fresh_app()
+    namen = at.sidebar.selectbox(key="variante").options
+    assert namen == ["ATT / IGV ohne Hub", "ATT mit Rahmen / Lift-IGV", "Straddle Carrier"]
+    assert any("**Und IGVs?**" in m.value and "zeigt die Demo nicht" in m.value for m in at.markdown)
+
+
 def test_kombinationen_nur_beim_laden():
     at = _fresh_app()
     assert not any("Zwei Annahmen zugleich" in m.value for m in at.markdown)

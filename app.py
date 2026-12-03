@@ -77,11 +77,18 @@ Reihenfolge, beim Laden umgekehrt. Das Lager besteht aus Blöcken mit je einem *
 
 | Bauart | an der Brücke | am Block |
 |---|---|---|
-| **ATT** (Terminal-Zugmaschine ohne eigenes Hubwerk) | Brücke setzt direkt auf das wartende Fahrzeug oder nimmt von ihm | Stapelkran hebt direkt vom oder auf das wartende Fahrzeug |
-| **ATT mit Übergaberahmen** | wie ATT | Fahrzeug stellt den Container auf einem Rahmen ab oder holt ihn dort; die Übergabe braucht Kran und Fahrzeug nicht gleichzeitig |
+| **ATT** (Terminal-Zugmaschine ohne eigenes Hubwerk); auch IGV/AGV ohne Hub | Brücke setzt direkt auf das wartende Fahrzeug oder nimmt von ihm | Stapelkran hebt direkt vom oder auf das wartende Fahrzeug |
+| **ATT mit Übergaberahmen**; auch Lift-IGV/Lift-AGV | wie ATT | Fahrzeug stellt den Container auf einem Rahmen ab oder holt ihn dort; die Übergabe braucht Kran und Fahrzeug nicht gleichzeitig |
 | **Straddle Carrier** | Brücke setzt auf den Boden ab (oder nimmt von dort), das Fahrzeug hebt selbst | wie mit Übergaberahmen |
 
 Warten kann auch mit Rahmen und beim Straddle entstehen, etwa wenn beim Löschen kein Platz am Block frei ist oder beim Laden der Container noch fehlt.
+
+**Und IGVs?** Den Weg zwischen Brücke und Lager übernehmen in manchen Terminals fahrerlose **IGVs** (Intelligent Guided Vehicles). Im Terminal Nansha
+(Guangzhou) etwa navigieren sie ohne Magnetmarken im Boden, per Satellit, Laser und Kameras, und an beiden Enden bedient sie ein Kran
+([People's Daily, 2023](https://regional.chinadaily.com.cn/Qiushi/2023-02/24/c_861248.htm)). Navigation, Fahrspuren und Verkehr kommen in diesem Modell nicht vor. Ein IGV oder AGV ohne Hubwerk
+entspricht hier deshalb dem **ATT**. Setzt ein fahrerloses Fahrzeug am Block selbst auf Ablagen ab und holt dort ab (Lift-AGV,
+[PEMA 2018](https://www.pema.org/wp-content/uploads/2022/09/PEMA-IP15-ASC-Performance.pdf); ein IGV mit solchem Hubwerk ebenso), entspricht es dem **ATT mit Übergaberahmen**. Gerechnet wird dabei mit denselben
+angenommenen Fahr- und Handhabungszeiten; was ein IGV davon unterscheidet, zeigt die Demo nicht.
 
 **Zwei Regeln, für alle Bauarten gleich:** Ein freies Fahrzeug (das am längsten freie zuerst) geht zu der Brücke mit den wenigsten Containern unterwegs,
 bei Gleichstand zu der mit der kürzeren
@@ -290,7 +297,7 @@ st.markdown("---")
 
 st.subheader("🔬 Annahmen-Empfindlichkeit")
 st.caption("%s mit 4 Plätzen und ohne Stillstände (die Regler dafür wirken hier nicht), %d Fahrzeuge je Brücke: Wie ändert sich der Umschlag, wenn "
-           "eine Annahme allein abweicht?" % (C.BETRIEB_KURZ[betrieb], fahrzeuge))
+           "eine Annahme allein abweicht? Die Balken zeigen die Änderung gegen den Standard in Containern je Brückenstunde." % (C.BETRIEB_KURZ[betrieb], fahrzeuge))
 standard = {v: ev.kurve(daten, betrieb, v, C.DEFAULT_PLAETZE, False) for v in C.VARIANTEN}
 abweichend = {name: {v: ev.kurve_aus(daten["annahmen"][ev.annahme_schluessel(name, betrieb, v)]) for v in C.VARIANTEN} for name in C.ANNAHMEN}
 st.plotly_chart(vis.empfindlich([(C.ANNAHMEN[name][2], {v: k[v][int(fahrzeuge)]["u"] - standard[v][int(fahrzeuge)]["u"] for v in C.VARIANTEN})

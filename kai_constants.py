@@ -7,7 +7,7 @@ BETRIEBE = an.BETRIEBE
 VARIANTEN = an.VARIANTEN
 BETRIEB_NAME = {an.LOESCHEN: "Löschen (Schiff → Lager)", an.LADEN: "Laden (Lager → Schiff)"}
 BETRIEB_KURZ = {an.LOESCHEN: "Löschen", an.LADEN: "Laden"}
-VARIANTE_NAME = {an.ATT: "ATT", an.RAHMEN: "ATT mit Übergaberahmen", an.STRADDLE: "Straddle Carrier"}
+VARIANTE_NAME = {an.ATT: "ATT / IGV ohne Hub", an.RAHMEN: "ATT mit Rahmen / Lift-IGV", an.STRADDLE: "Straddle Carrier"}
 VARIANTE_KURZ = {an.ATT: "ATT", an.RAHMEN: "Rahmen", an.STRADDLE: "Straddle"}
 
 # Regler

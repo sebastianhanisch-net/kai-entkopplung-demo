@@ -81,4 +81,4 @@ def empfindlich(zeilen: list):
                              marker_color=C.VARIANTE_FARBE[variante], hovertemplate="%{x:+.1f} Container je Brückenstunde<extra>%{y}</extra>"))
     fig.update_layout(barmode="group")
     fig.update_yaxes(autorange="reversed")
-    return _fest(fig, 480, "Änderung des Umschlags gegen den Standard (Container je Brückenstunde)", "")
+    return _fest(fig, 480, "", "")
