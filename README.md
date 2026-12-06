@@ -12,8 +12,8 @@ dieses Modell verhält.
 ## Warum dieses Problem
 
 Eine Containerbrücke, die auf den Transport an Land wartet, schlägt in dieser Zeit nichts um. Mehr Fahrzeuge helfen, aber nur so lange, wie die
-Brücke am Fahrzeugmangel hängt und nicht am Stapelkran oder an der Bereitstellung unter der Brücke. Die Demo zeigt, wie sich Fahrzeugzahl, Bauart,
-Plätze und weitere Annahmen in diesem Modell auf den Umschlag auswirken und woraus ein Transport besteht.
+Brücke am Fahrzeugmangel hängt; danach bremsen andere Teile des Ablaufs, etwa das Warten auf den Stapelkran oder die Bereitstellung unter der Brücke. Die Demo zeigt, wie sich Fahrzeugzahl, Bauart,
+Plätze und weitere Annahmen in diesem Modell auf den Umschlag auswirken und woraus ein Transport besteht (Zeitanteile, keine getrennten Ursachen).
 
 ## Modell
 
@@ -32,7 +32,7 @@ Warten kann auch mit Rahmen und beim Straddle entstehen, etwa wenn beim Löschen
 ### IGVs und AGVs
 
 Den Weg zwischen Brücke und Lager übernehmen in manchen Terminals fahrerlose **IGVs** (Intelligent Guided Vehicles). Im Terminal Nansha
-(Guangzhou) etwa navigieren sie ohne Magnetmarken im Boden, per Satellit, Laser und Kameras, und an beiden Enden bedient sie ein Kran
+(Guangzhou) etwa navigieren sie ohne Magnetmarken im Boden, per Satellit, Laser und visueller Navigation, und an beiden Enden werden sie von Kränen be- und entladen
 ([People's Daily, 2023](https://regional.chinadaily.com.cn/Qiushi/2023-02/24/c_861248.htm)). Navigation, Fahrspuren und Verkehr kommen in diesem Modell nicht vor. Ein IGV oder AGV ohne Hubwerk
 entspricht hier deshalb dem **ATT**. Setzt ein fahrerloses Fahrzeug am Block selbst auf Ablagen ab und holt dort ab (Lift-AGV,
 [PEMA 2018](https://www.pema.org/wp-content/uploads/2022/09/PEMA-IP15-ASC-Performance.pdf); ein IGV mit solchem Hubwerk ebenso), entspricht es dem **ATT mit Übergaberahmen**. Gerechnet wird dabei mit denselben
@@ -68,7 +68,7 @@ Standardfehler des Umschlags liegen höchstens bei 0,11 Containern je Brückenst
 | | ATT mit Rahmen | 21,7 | 26,5 | 29,4 | 31,3 | 32,8 | 34,0 | 34,9 | 36,3 | 37,4 |
 | | Straddle | 23,6 | 30,1 | 34,1 | 36,5 | 37,2 | 37,3 | 37,3 | 37,3 | 37,3 |
 
-* **Löschen:** Das Straddle schafft mit 2 Fahrzeugen je Brücke (37,7) und das ATT mit Rahmen mit 3 (38,2) etwa so viel wie das ATT mit 7 (37,9).
+* **Löschen:** Das Straddle schafft mit 2 Fahrzeugen je Brücke (37,7) und das ATT mit Rahmen mit 3 (38,2) etwa so viel wie das ATT mit 7 (37,9); die Mittel weichen dabei um weniger als 0,3 Container je Brückenstunde ab.
 * **Laden, 4 Plätze:** Ab 4 Fahrzeugen je Brücke ändert sich der Umschlag um höchstens 0,04 Container je Brückenstunde: Bei 4 Plätzen sind je Brücke
   höchstens 4 Container bestellt, weitere Fahrzeuge bleiben ohne Auftrag. Alle drei Bauarten liegen dann 10,6 bis 11,2 Container je Brückenstunde
   unter G.
@@ -83,13 +83,15 @@ Standardfehler des Umschlags liegen höchstens bei 0,11 Containern je Brückenst
 | ATT mit Rahmen | 3 | 3 | 3 | 3 | 3 | 3* | 4 | 4 | 5* |
 | Straddle | 2 | 2 | 2 | 2 | 2* | 3 | 3 | 3 | 4* |
 
-Mit Brückenstillständen sind es bei 95 % für jede der vier Platzzahlen 7, 3 und 2
+Mit Brückenstillständen sind es beim Löschen bei 95 % für jede der vier Platzzahlen 7, 3 und 2
 (ATT, Rahmen, Straddle).
 
 **Beim Laden** erreicht mit 6 Blöcken kein Mittelwert 95 % von G (4 bis 12 Plätze, mit und ohne Stillstände, 2 bis 12 Fahrzeuge), und bei 4 Plätzen
 auch keine der acht Einzelabweichungen unten. Bei 12 Plätzen mit Stillständen liegen ATT mit Rahmen (94,8 %) und Straddle (94,6 %) allerdings knapp
 darunter: Ein anderer Satz Container kann die Schwelle erreichen. Innerhalb der geprüften Werte (4 bis 12 Plätze, bis 12 Fahrzeuge je Brücke) kommt
-man erst mit mehr Blöcken (je ein Stapelkran) **und** mehr Plätzen zugleich deutlich darüber hinaus (ohne Stillstände):
+man erst mit mehr Blöcken (je ein Stapelkran) **und** mehr Plätzen zugleich über die Schwelle (ohne Stillstände). Der höchste Mittelwert liegt mit 12 Blöcken
+und 6 Plätzen bei 95,9 bis 96,5 % und mit 9 Blöcken und 8 Plätzen bei 96,9 bis 97,6 % von G, also nur wenig darüber; mit 9 Blöcken und 6 Plätzen bleibt er
+darunter (92,2 bis 93,1 %). Mit 12 Blöcken und 8 oder 12 Plätzen sowie mit 9 Blöcken und 12 Plätzen sind es mindestens 99,1 %:
 
 | Blöcke und Plätze | ATT | ATT mit Rahmen | Straddle |
 |---|---|---|---|
@@ -137,13 +139,14 @@ sind Kombinationen nicht geprüft.
 | Mindestflotte nach Schwelle, knappe Zellen; bei 95 % mit Stillständen | `test_mindestflotte_ueber_die_schwellen`, `test_knappe_zellen_der_schwellentabelle`, `test_mindestflotten_bei_95_prozent` |
 | Laden erreicht 95 % mit 6 Blöcken und bei den Einzelabweichungen nicht | `test_laden_erreicht_95_prozent_in_keiner_gemessenen_einstellung` |
 | Laden, 12 Plätze mit Stillständen, knapp unter 95 % | `test_laden_mit_stillstaenden_und_zwoelf_plaetzen_knapp_unter_95` |
-| Laden mit mehr Blöcken und Plätzen | `test_laden_mit_mehr_bloecken_und_plaetzen_zugleich` |
+| Straddle 2 und Rahmen 3 weichen vom ATT 7 um weniger als 0,3 ab | `test_straddle_und_rahmen_weichen_vom_att_mit_sieben_um_weniger_als_0_3_ab` |
+| Laden mit mehr Blöcken und Plätzen | `test_laden_mit_mehr_bloecken_und_plaetzen_zugleich`, `test_laden_mit_mehr_bloecken_und_plaetzen_nur_bei_beidem_deutlich_ueber_95` |
 | Wer wartet auf wen | `test_loeschen_mit_drei_fahrzeugen_wer_wartet`, `test_laden_mit_sechs_fahrzeugen_wer_wartet` |
 | Annahmen-Empfindlichkeit | `test_mindestflotte_je_annahme` |
 | Regler ohne Wirkung | `test_plaetze_je_bruecke_beim_loeschen_nur_beim_straddle`, `test_uebergabeplaetze_je_block_wirken_beim_loeschen_mit_rahmen_und_straddle`, `test_aufnehmen_und_absetzen_wirkt_beim_att_nicht` |
 | Texte der Schnellstart-Knöpfe | `test_preset_hilfen` |
 | Keine verklemmten Läufe | `test_keine_verklemmten_laeufe_in_der_vorrechnung` |
-| Zweites Maß (Zeile in den Grenzen) | `tests/test_massprobe.py` gegen `massprobe.json` |
+| Zweites Maß (Zeile in den Grenzen; Spanne im Grundraster und bei den Einzelabweichungen) | `tests/test_massprobe.py` gegen `massprobe.json` (`test_abstand_in_den_grundeinstellungen`, `test_abstand_bei_den_einzelabweichungen_groesser_als_im_grundraster`) |
 
 Die Tests lesen die vorgerechneten Werte (`precomputed.json`); `tests/test_precomputed.py` rechnet eine Auswahl davon neu und vergleicht.
 
@@ -159,7 +162,7 @@ Die Tests lesen die vorgerechneten Werte (`precomputed.json`); `tests/test_preco
 | Keine Ausfälle von Fahrzeugen oder Stapelkränen, kein Laden der Batterien | Reserven dafür fehlen in der Mindestflotte |
 | Nur eine Regel je Fahrzeug und Kran | Eine bessere Zuteilung könnte mit weniger Fahrzeugen auskommen |
 | Die Schwelle ist eine Setzung | Nah an der Schwelle kann die Mindestflotte um ein Fahrzeug kippen |
-| Das Maß mittelt über die drei Brücken | Misst man stattdessen, bis die letzte Brücke fertig ist (Brückengrenze ebenso), liegt der Umschlag in den Grundeinstellungen 0,5 bis 3,2 % niedriger; wo Bauarten mehr als 0,1 Container je Brückenstunde auseinanderliegen, bleibt ihre Reihenfolge dort gleich. Bei der Schwelle 95 % ändert sich die Mindestflotte in 13 von 114 vorgerechneten Kurven um ein Fahrzeug, jedes Mal an einer als „knapp“ geführten Stelle (ATT beim Löschen mit 4 Plätzen: 7 statt 8). Bei anderen Schwellen kann der Unterschied größer sein |
+| Das Maß mittelt über die drei Brücken | Misst man stattdessen, bis die letzte Brücke fertig ist (Brückengrenze ebenso), liegt der Umschlag in den 528 vorgerechneten Grundeinstellungen (4 bis 12 Plätze, mit und ohne Stillstände) 0,5 bis 3,2 % niedriger, bei den acht Einzelabweichungen 0,5 bis 7,2 %; wo Bauarten mehr als 0,1 Container je Brückenstunde auseinanderliegen, bleibt ihre Reihenfolge dort gleich. Bei der Schwelle 95 % ändert sich die Mindestflotte in 13 von 114 vorgerechneten Kurven um ein Fahrzeug, jedes Mal an einer als „knapp“ geführten Stelle (ATT beim Löschen mit 4 Plätzen: 7 statt 8). Bei anderen Schwellen kann der Unterschied größer sein |
 | Mehr als 4 Plätze je Brücke | Dafür wurde keine passende Quelle gefunden; die Werte sind ein Gedankenversuch |
 
 Die Zeiten und Wege sind keiner Quelle entnommen, und die Ergebnisse sind nicht gegen eine Veröffentlichung nachgestellt.
@@ -167,7 +170,7 @@ Die Zeiten und Wege sind keiner Quelle entnommen, und die Ergebnisse sind nicht 
 ## Verifikation
 
 * **Handfälle und Grenzfälle** (`tests/test_kern_ablauf.py`): einzelne Container von Hand nachgerechnet; ohne Wege und Kranzeit trifft der Lauf in den geprüften Grenzfällen G exakt.
-* **Protokollprüfer** (`tk_pruefer.py`): liest nur das Ablaufprotokoll (Kapazitäten, Ladefolge, Fahrzeiten); absichtlich verfälschte Protokolle fallen auf.
+* **Protokollprüfer** (`tk_pruefer.py`): liest nur das Ablaufprotokoll (Kapazitäten, Ladefolge, Fahrzeiten); elf absichtlich verfälschte Protokolle (weggelassene, verschobene oder doppelte Sätze) fallen auf.
 * **Zweiter Rechenweg** (`tests/test_oracle_kai_entkopplung.py`): eigener Zufallsgenerator und eigene Brückengrenze, Zeiten von Hand, Abläufe mit einer
   Brücke, einem Fahrzeug und einem Block per Rekursion (nur ATT: Löschen mit und ohne Kranzeit, Laden), Umschlag und Wartezeit allein aus den Fertigzeiten,
   Mindestflotte für alle 48 Kurven und neun Schwellen.
@@ -219,7 +222,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Die Kurven neu vorrechnen (rund 20 bis 30 Minuten auf 8 Kernen): `python generate_precomputed.py 8`.
+Die Kurven neu vorrechnen (dauert auf 8 Kernen eine Weile, nicht gemessen): `python generate_precomputed.py 8`.
 
 ## Tests ausführen
 

@@ -84,7 +84,7 @@ Reihenfolge, beim Laden umgekehrt. Das Lager besteht aus Blöcken mit je einem *
 Warten kann auch mit Rahmen und beim Straddle entstehen, etwa wenn beim Löschen kein Platz am Block frei ist oder beim Laden der Container noch fehlt.
 
 **Und IGVs?** Den Weg zwischen Brücke und Lager übernehmen in manchen Terminals fahrerlose **IGVs** (Intelligent Guided Vehicles). Im Terminal Nansha
-(Guangzhou) etwa navigieren sie ohne Magnetmarken im Boden, per Satellit, Laser und Kameras, und an beiden Enden bedient sie ein Kran
+(Guangzhou) etwa navigieren sie ohne Magnetmarken im Boden, per Satellit, Laser und visueller Navigation, und an beiden Enden werden sie von Kränen be- und entladen
 ([People's Daily, 2023](https://regional.chinadaily.com.cn/Qiushi/2023-02/24/c_861248.htm)). Navigation, Fahrspuren und Verkehr kommen in diesem Modell nicht vor. Ein IGV oder AGV ohne Hubwerk
 entspricht hier deshalb dem **ATT**. Setzt ein fahrerloses Fahrzeug am Block selbst auf Ablagen ab und holt dort ab (Lift-AGV,
 [PEMA 2018](https://www.pema.org/wp-content/uploads/2022/09/PEMA-IP15-ASC-Performance.pdf); ein IGV mit solchem Hubwerk ebenso), entspricht es dem **ATT mit Übergaberahmen**. Gerechnet wird dabei mit denselben
@@ -336,7 +336,7 @@ st.markdown(
 | **Keine Ausfälle** von Fahrzeugen oder Stapelkränen, kein Laden der Batterien | Reserven dafür sind in der Mindestflotte nicht enthalten. |
 | **Nur eine Regel** je Fahrzeug und Kran (F1, K1) | Eine bessere Zuteilung könnte mit weniger Fahrzeugen auskommen. |
 | **Die Schwelle ist eine Setzung** | Nah an der Schwelle kann die Mindestflotte um ein Fahrzeug kippen; deshalb die ganze Kurve. |
-| **Das Maß mittelt über die drei Brücken** | Misst man stattdessen, bis die letzte Brücke fertig ist, liegt der Umschlag in den Grundeinstellungen 0,5 bis 3,2 % niedriger; wo Bauarten mehr als 0,1 Container je Brückenstunde auseinanderliegen, bleibt ihre Reihenfolge dort gleich. Bei der Schwelle 95 % ändert sich die Mindestflotte in 13 von 114 vorgerechneten Kurven um ein Fahrzeug, jedes Mal an einer als „knapp“ geführten Stelle (ATT beim Löschen mit 4 Plätzen: 7 statt 8). Bei anderen Schwellen kann der Unterschied größer sein. |
+| **Das Maß mittelt über die drei Brücken** | Misst man stattdessen, bis die letzte Brücke fertig ist, liegt der Umschlag in den 528 vorgerechneten Grundeinstellungen (4 bis 12 Plätze, mit und ohne Stillstände) 0,5 bis 3,2 % niedriger, bei den acht Einzelabweichungen 0,5 bis 7,2 %; wo Bauarten mehr als 0,1 Container je Brückenstunde auseinanderliegen, bleibt ihre Reihenfolge dort gleich. Bei der Schwelle 95 % ändert sich die Mindestflotte in 13 von 114 vorgerechneten Kurven um ein Fahrzeug, jedes Mal an einer als „knapp“ geführten Stelle (ATT beim Löschen mit 4 Plätzen: 7 statt 8). Bei anderen Schwellen kann der Unterschied größer sein. |
 | **Mehr als 4 Plätze je Brücke** | Dafür wurde keine passende Quelle gefunden; die Werte sind ein Gedankenversuch. |
 """
 )
@@ -369,7 +369,7 @@ Die **Brückengrenze** $G$ ist derselbe Ausdruck mit $T_{b,k} = \sum_{i \le k} (
 Die **Mindestflotte** zur Schwelle $s$ ist die kleinste Flotte je Brücke (2 bis 12), deren Mittel von $U$ über die Zufalls-Seeds mindestens $s \cdot G$
 beträgt; „knapp“ heißt, dass an ihr oder eine Stufe darunter weniger als zwei Standardfehler Abstand zur Schwelle liegen.
 
-**Zufall:** SplitMix64 mit eigenen Funktionen für Logarithmus, Exponentialfunktion und Kosinus, damit Läufe auf jeder Plattform gleich sind.
+**Zufall:** SplitMix64 mit eigenen Funktionen für Logarithmus, Exponentialfunktion und Kosinus, damit Läufe auf jeder Plattform gleich sein sollen.
 Containerdaten und Brückenzeiten hängen nicht von Bauart, Flotte oder Plätzen ab: Vergleiche zwischen diesen laufen mit denselben Containern.
         """
     )

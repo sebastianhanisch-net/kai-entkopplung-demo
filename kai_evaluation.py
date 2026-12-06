@@ -224,7 +224,7 @@ def knapp_satz(sterne) -> str:
     if not markiert:
         return ""
     zusatz = " (wo die Schwelle nicht erreicht ist: sie doch erreichen)" if None in markiert else ""
-    return " „Knapp“ heißt: Ein anderer Satz Container könnte ein Fahrzeug mehr oder weniger ergeben%s." % zusatz
+    return " „Knapp“ heißt: Der Abstand zur Schwelle ist kleiner als zwei Standardfehler; ein anderer Satz Container könnte ein Fahrzeug mehr oder weniger ergeben%s." % zusatz
 
 
 def verdict_flotte(kurven: dict, schwelle: int, betrieb: str, namen: dict):
@@ -288,7 +288,7 @@ def verdict_empfindlich(spannen: dict, namen: dict, schwelle: int):
                         "Einzelabweichungen erreicht. "
                         "Die Mindestflotte sagt hier also nichts darüber, wie stark die Annahmen wirken; das zeigen die Balken darüber." % (schwelle, C.FZ_MAX))
     if bewegt:
-        return "warning", text + " Die Zahl hängt also an Annahmen, die niemand gemessen hat."
+        return "warning", text + " Die Zahl hängt also an Annahmen, die hier nur angenommen sind."
     return "success", text + " Keine der geprüften Abweichungen verschiebt sie."
 
 

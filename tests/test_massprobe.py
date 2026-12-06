@@ -35,7 +35,17 @@ def test_raster_wie_vorgerechnet(vorgerechnet, zweites):
 
 def test_abstand_in_den_grundeinstellungen(vorgerechnet, zweites):
     unter = [100 * (1 - w["u"] / vorgerechnet["grund"][name][fz]["u"]) for name, k in zweites["grund"].items() for fz, w in k.items()]
+    assert len(unter) == 528                                          # README: 528 vorgerechnete Grundeinstellungen
     assert (round(min(unter), 1), round(max(unter), 1)) == (0.5, 3.2)
+
+
+def test_abstand_bei_den_einzelabweichungen_groesser_als_im_grundraster(vorgerechnet, zweites):
+    # README und App: Die Spanne 0,5 bis 3,2 % gilt für das Grundraster; bei den acht Einzelabweichungen reicht sie bis 7,2 %.
+    unter = [100 * (1 - w["u"] / vorgerechnet["annahmen"][name][fz]["u"]) for name, k in zweites["annahmen"].items() for fz, w in k.items()]
+    assert len(unter) == 8 * 2 * 3 * 11
+    assert (round(min(unter), 1), round(max(unter), 1)) == (0.5, 7.2)
+    grund = [100 * (1 - w["u"] / vorgerechnet["grund"][name][fz]["u"]) for name, k in zweites["grund"].items() for fz, w in k.items()]
+    assert max(unter) > max(grund)
 
 
 def test_reihenfolge_der_bauarten_bleibt(vorgerechnet, zweites):

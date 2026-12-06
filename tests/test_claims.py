@@ -169,6 +169,12 @@ def test_laden_erreicht_95_prozent_in_keiner_gemessenen_einstellung(vorgerechnet
     assert len(anteile) == (24 + 24) * 11 and max(anteile) < 95.0, max(anteile)
 
 
+def test_straddle_und_rahmen_weichen_vom_att_mit_sieben_um_weniger_als_0_3_ab(vorgerechnet):
+    att = _u(vorgerechnet, "loeschen", "ATT", 4)[7]
+    abstaende = [_u(vorgerechnet, "loeschen", "STRADDLE", 4)[2] - att, _u(vorgerechnet, "loeschen", "RAHMEN", 4)[3] - att]
+    assert all(0.0 < abs(d) < 0.3 for d in abstaende), abstaende       # README: etwa so viel, Mittel weichen um weniger als 0,3 ab
+
+
 def test_laden_mit_zwoelf_plaetzen_straddle_mit_fuenf_wie_att_mit_zwoelf(vorgerechnet):
     assert round(_u(vorgerechnet, "laden", "STRADDLE", 12)[5], 1) == 36.5
     assert round(_u(vorgerechnet, "laden", "ATT", 12)[12], 1) == 36.4
@@ -189,3 +195,16 @@ def test_laden_mit_mehr_bloecken_und_plaetzen_zugleich(vorgerechnet):
     assert sterne(9, 12) == [(7, True), (7, False), (4, False)]
     for plaetze in C.KOMBI_PLAETZE:
         assert [n for n, _ in sterne(12, plaetze)] == [6, 6, 4], plaetze
+
+
+def test_laden_mit_mehr_bloecken_und_plaetzen_nur_bei_beidem_deutlich_ueber_95(vorgerechnet):
+    # README: „deutlich darüber“ gilt nur dort, wo beides groß ist; 12 Blöcke/6 Plätze und 9 Blöcke/8 Plätze liegen nur wenig über der Schwelle.
+    def hoechster_anteil(bloecke, plaetze):
+        je = [max(w["anteil"] for w in ev.kurve_aus(vorgerechnet["kombi"][ev.kombi_schluessel(bloecke, plaetze, v)]).values()) for v in C.VARIANTEN]
+        return round(min(je), 1), round(max(je), 1)
+
+    assert hoechster_anteil(9, 6) == (92.2, 93.1)                 # Schwelle nicht erreicht
+    assert hoechster_anteil(12, 6) == (95.9, 96.5)                # knapp darüber
+    assert hoechster_anteil(9, 8) == (96.9, 97.6)                 # wenig darüber
+    assert min(hoechster_anteil(b, p)[0] for b, p in ((12, 8), (12, 12), (9, 12))) == 99.1
+    # Mehr Blöcke allein (4 Plätze) oder mehr Plätze allein (6 Blöcke) kommen nicht über 95 %: siehe test_laden_erreicht_95_prozent_...

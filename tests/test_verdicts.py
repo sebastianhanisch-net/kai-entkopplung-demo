@@ -54,6 +54,7 @@ def test_tiefe_unterscheidet_wirkung_und_keine():
 def test_empfindlich_zeigt_die_spanne():
     art, text = ev.verdict_empfindlich({"ATT": (8, 6, None), "STRADDLE": (3, 3, 3)}, NAMEN, 95)
     assert art == "warning" and "ATT im Standard 8, je nach Annahme 6 bis über 12" in text and "Straddle im Standard 3, je nach Annahme 3" in text
+    assert "hier nur angenommen" in text and "niemand" not in text
     art, text = ev.verdict_empfindlich({"ATT": (8, 8, 8)}, NAMEN, 95)
     assert art == "success" and "Keine der geprüften Abweichungen" in text
 
