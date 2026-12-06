@@ -143,6 +143,7 @@ sind Kombinationen nicht geprüft.
 | Regler ohne Wirkung | `test_plaetze_je_bruecke_beim_loeschen_nur_beim_straddle`, `test_uebergabeplaetze_je_block_wirken_beim_loeschen_mit_rahmen_und_straddle`, `test_aufnehmen_und_absetzen_wirkt_beim_att_nicht` |
 | Texte der Schnellstart-Knöpfe | `test_preset_hilfen` |
 | Keine verklemmten Läufe | `test_keine_verklemmten_laeufe_in_der_vorrechnung` |
+| Zweites Maß (Zeile in den Grenzen) | `tests/test_massprobe.py` gegen `massprobe.json` |
 
 Die Tests lesen die vorgerechneten Werte (`precomputed.json`); `tests/test_precomputed.py` rechnet eine Auswahl davon neu und vergleicht.
 
@@ -158,6 +159,7 @@ Die Tests lesen die vorgerechneten Werte (`precomputed.json`); `tests/test_preco
 | Keine Ausfälle von Fahrzeugen oder Stapelkränen, kein Laden der Batterien | Reserven dafür fehlen in der Mindestflotte |
 | Nur eine Regel je Fahrzeug und Kran | Eine bessere Zuteilung könnte mit weniger Fahrzeugen auskommen |
 | Die Schwelle ist eine Setzung | Nah an der Schwelle kann die Mindestflotte um ein Fahrzeug kippen |
+| Das Maß mittelt über die drei Brücken | Misst man stattdessen, bis die letzte Brücke fertig ist (Brückengrenze ebenso), liegt der Umschlag in den Grundeinstellungen 0,5 bis 3,2 % niedriger; wo Bauarten mehr als 0,1 Container je Brückenstunde auseinanderliegen, bleibt ihre Reihenfolge dort gleich. Bei der Schwelle 95 % ändert sich die Mindestflotte in 13 von 114 vorgerechneten Kurven um ein Fahrzeug, jedes Mal an einer als „knapp“ geführten Stelle (ATT beim Löschen mit 4 Plätzen: 7 statt 8). Bei anderen Schwellen kann der Unterschied größer sein |
 | Mehr als 4 Plätze je Brücke | Dafür wurde keine passende Quelle gefunden; die Werte sind ein Gedankenversuch |
 
 Die Zeiten und Wege sind keiner Quelle entnommen, und die Ergebnisse sind nicht gegen eine Veröffentlichung nachgestellt.
@@ -195,6 +197,7 @@ Die Zeiten und Wege sind keiner Quelle entnommen, und die Ergebnisse sind nicht 
 | `tk_szene.py`, `tk_draufsicht.html` | Draufsicht: Protokoll → Zeitleisten, Zeichnen im Browser |
 | `modul_frisch.py` | Neu laden nach einem Update |
 | `precomputed.json`, `generate_precomputed.py` | Vorgerechnete Kurven (1254 Einstellungen × 100 Zufalls-Seeds) |
+| `massprobe.json`, `generate_massprobe.py` | Dieselben Einstellungen im zweiten Maß (bis die letzte Brücke fertig ist) |
 | `tools/kern_abgleich.py` | Kopie des Kerns mit der Quelle vergleichen (nur dort, wo die Quelle liegt) |
 | `tools/protokoll_pruefsummen.py` | Prüfsummen der Protokolle fester Läufe |
 | `tests/` | siehe Verifikation |

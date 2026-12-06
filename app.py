@@ -336,6 +336,7 @@ st.markdown(
 | **Keine Ausfälle** von Fahrzeugen oder Stapelkränen, kein Laden der Batterien | Reserven dafür sind in der Mindestflotte nicht enthalten. |
 | **Nur eine Regel** je Fahrzeug und Kran (F1, K1) | Eine bessere Zuteilung könnte mit weniger Fahrzeugen auskommen. |
 | **Die Schwelle ist eine Setzung** | Nah an der Schwelle kann die Mindestflotte um ein Fahrzeug kippen; deshalb die ganze Kurve. |
+| **Das Maß mittelt über die drei Brücken** | Misst man stattdessen, bis die letzte Brücke fertig ist, liegt der Umschlag in den Grundeinstellungen 0,5 bis 3,2 % niedriger; wo Bauarten mehr als 0,1 Container je Brückenstunde auseinanderliegen, bleibt ihre Reihenfolge dort gleich. Bei der Schwelle 95 % ändert sich die Mindestflotte in 13 von 114 vorgerechneten Kurven um ein Fahrzeug, jedes Mal an einer als „knapp“ geführten Stelle (ATT beim Löschen mit 4 Plätzen: 7 statt 8). Bei anderen Schwellen kann der Unterschied größer sein. |
 | **Mehr als 4 Plätze je Brücke** | Dafür wurde keine passende Quelle gefunden; die Werte sind ein Gedankenversuch. |
 """
 )
