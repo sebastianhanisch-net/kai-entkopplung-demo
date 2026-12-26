@@ -68,6 +68,17 @@ einem Terminal gemessen oder geprüft. Erstes Stück der Reihe zum Containerterm
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/fahrzeuge-am-kai-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Am Kai bringen Fahrzeuge die Container zwischen dem Schiffskran und dem Lagerkran hin und her. Müssen Kran und Fahrzeug bei der Übergabe gleichzeitig da sein, wartet oft einer auf den anderen. Ein Zwischenplatz, etwa ein Gestell am Lager, hilft dagegen: Der eine stellt ab, der andere holt später ab. Die Demo vergleicht drei Bauarten von Fahrzeugen und zählt, wie viele je Schiffskran nötig sind. Beim Entladen spart der Zwischenplatz Fahrzeuge. Beim Beladen bringt er wenig, solange jeder Kran nur wenige Container vorab bestellen darf. Die Anlage ist erfunden, alle Werte sind angenommen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/fahrzeuge-am-kai-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Anlage", expanded=True):
     st.markdown(
         """
