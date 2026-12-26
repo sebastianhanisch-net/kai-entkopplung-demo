@@ -120,6 +120,12 @@ def test_loeschen_mit_drei_fahrzeugen_wer_wartet(vorgerechnet, variante, am_bloc
     assert (round(w["teile"]["am_block"]), round(w["durchlauf"]), round(100 * w["warten"])) == (am_block, durchlauf, warten)
 
 
+def test_loeschen_att_mit_acht_statt_drei_fahrzeugen(vorgerechnet):
+    k = ev.kurve(vorgerechnet, "loeschen", "ATT", 4, False)
+    werte = [(round(k[f]["durchlauf"]), round(k[f]["teile"]["am_block"]), round(k[f]["teile"]["bruecke"]), round(100 * k[f]["warten"])) for f in (3, 8)]
+    assert werte == [(359, 219, 47, 25), (746, 518, 136, 4)]
+
+
 def test_laden_mit_sechs_fahrzeugen_wer_wartet(vorgerechnet):
     vier = {v: ev.kurve(vorgerechnet, "laden", v, 4, False)[6] for v in C.VARIANTEN}
     for v, w in vier.items():

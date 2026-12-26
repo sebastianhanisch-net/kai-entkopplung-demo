@@ -103,6 +103,8 @@ darunter (92,2 bis 93,1 %). Mit 12 Blöcken und 8 oder 12 Plätzen sowie mit 9 B
 
 * Löschen, 3 Fahrzeuge je Brücke: Ein Fahrzeugspiel des ATT dauert im Mittel 359 s, davon 219 s am Block (Warten und Übergabe); die Brücken warten
   25 % der Zeit. Mit Rahmen sind es 283 s (79 s am Block) und 5 %, mit dem Straddle 276 s (111 s am Block) und 2 %.
+* Löschen mit dem ATT, 8 statt 3 Fahrzeuge je Brücke: Die Brücken warten noch 4 % der Zeit (statt 25 %). Ein Fahrzeugspiel dauert dann 746 s (statt 359 s), davon 518 s am Block
+  (statt 219 s) und 136 s an der Brücke (statt 47 s).
 * Laden, 6 Fahrzeuge, 4 Plätze: Bei allen drei Bauarten ist „Warten auf den Stapelkran“ der größte Teil eines Containertransports (187, 213 und
   209 s); die Brücken warten 28, 27 und 28 % der Zeit.
 * Laden, 6 Fahrzeuge, 12 Plätze: Die Brücken warten 20 % (ATT), 18 % (Rahmen) und 7 % (Straddle) der Zeit; der Umschlag ist 32,0, 32,8 und 37,2.
@@ -141,7 +143,7 @@ sind Kombinationen nicht geprüft.
 | Laden, 12 Plätze mit Stillständen, knapp unter 95 % | `test_laden_mit_stillstaenden_und_zwoelf_plaetzen_knapp_unter_95` |
 | Straddle 2 und Rahmen 3 weichen vom ATT 7 um weniger als 0,3 ab | `test_straddle_und_rahmen_weichen_vom_att_mit_sieben_um_weniger_als_0_3_ab` |
 | Laden mit mehr Blöcken und Plätzen | `test_laden_mit_mehr_bloecken_und_plaetzen_zugleich`, `test_laden_mit_mehr_bloecken_und_plaetzen_nur_bei_beidem_deutlich_ueber_95` |
-| Wer wartet auf wen | `test_loeschen_mit_drei_fahrzeugen_wer_wartet`, `test_laden_mit_sechs_fahrzeugen_wer_wartet` |
+| Wer wartet auf wen | `test_loeschen_mit_drei_fahrzeugen_wer_wartet`, `test_loeschen_att_mit_acht_statt_drei_fahrzeugen`, `test_laden_mit_sechs_fahrzeugen_wer_wartet` |
 | Annahmen-Empfindlichkeit | `test_mindestflotte_je_annahme` |
 | Regler ohne Wirkung | `test_plaetze_je_bruecke_beim_loeschen_nur_beim_straddle`, `test_uebergabeplaetze_je_block_wirken_beim_loeschen_mit_rahmen_und_straddle`, `test_aufnehmen_und_absetzen_wirkt_beim_att_nicht` |
 | Texte der Schnellstart-Knöpfe | `test_preset_hilfen` |
