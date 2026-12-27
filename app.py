@@ -354,7 +354,27 @@ st.markdown(
 
 st.markdown("---")
 
-with st.expander("📐 Modellbeschreibung (Skizze)"):
+with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/fahrzeuge-am-kai-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Containerbrücken, Lagerblöcke mit je einem Stapelkran, ein gemeinsamer Pool von Fahrzeugen und je Brücke eine Folge von Containern mit zufälliger Zeit auf der Schiffsseite. Gesucht ist die kleinste Zahl an Fahrzeugen je Brücke, mit der der mittlere Umschlag einen gewählten Anteil der Brückengrenze erreicht.
+
+| Symbol | Bedeutung |
+|---|---|
+| $t(d)$ | Fahrzeit eines Fahrzeugs über den Abstand $d$ |
+| $d$ | Weg entlang des Kais plus Weg quer dazu |
+| $v$, $a$ | Höchsttempo und Beschleunigung der Fahrzeuge |
+| $f$ | pauschaler Faktor auf die Fahrzeit |
+| $T_{b,k}$ | Zeitpunkt, zu dem Brücke $b$ ihren $k$-ten Container fertig hat |
+| $U$ | Umschlag in Containern je Brückenstunde |
+| $G$ | Brückengrenze: derselbe Wert, wenn keine Brücke je warten müsste |
+| $s$ | Schwelle für die Mindestflotte als Anteil von $G$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/fahrzeuge-am-kai-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 Dies ist eine Skizze; sie nennt die wesentlichen Werte, nicht jede Ablaufregel. Zeit läuft ereignisgesteuert in ganzen Millisekunden.

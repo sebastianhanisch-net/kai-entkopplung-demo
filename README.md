@@ -42,7 +42,7 @@ Zwei Regeln, für alle Bauarten gleich: Ein freies Fahrzeug (das am längsten fr
 bei Gleichstand zu der mit der kürzeren Leerfahrt (beim Löschen zur Brücke, beim Laden zum Block ihres nächsten Containers) und dann zu der mit
 der kleineren Nummer (F1). Ein Stapelkran nimmt von den Aufträgen, die er beginnen kann, den, der am
 längsten wartet (K1). Beim Laden darf je Brücke höchstens so viele Container voraus bestellt sein, wie sie Plätze hat. Die wichtigsten Werte (Fahrzeiten, Brückenzeiten, Stapelkran) stehen im
-Expander „📐 Modellbeschreibung (Skizze)“ der App und in `tk_anlage.py`.
+Expander „📐 Mathematische Formulierung“ der App und in `tk_anlage.py`.
 
 **Gemessen** wird je Brücke an 500 Containern der Umschlag in Containern je Brückenstunde für die Container 101 bis 400. Die **Brückengrenze G** ist
 derselbe Wert, wenn keine Brücke je warten müsste; sie folgt allein aus den gezogenen Brückenzeiten. Die **Mindestflotte** zu einer Schwelle ist die

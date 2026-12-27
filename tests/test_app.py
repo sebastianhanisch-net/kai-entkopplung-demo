@@ -123,3 +123,10 @@ def test_adresszeile_setzt_die_regler_und_wird_begrenzt():
     assert at.sidebar.number_input(key="seed").value == 7
     assert at.sidebar.select_slider(key="bloecke").value == 6            # 7 ist keine Auswahl: Standard
 
+
+def test_lesehilfe_steht_nur_einmal():
+    """Die Lesehilfe (Einleitungssatz und Symboltabelle) kommt aus dem erzeugten Block; im Formelteil steht sie nicht noch einmal."""
+    at = _fresh_app()
+    formeln = next(e for e in at.expander if e.label == "📐 Mathematische Formulierung")
+    assert sum(m.value.count("**Lesehilfe.**") for m in at.markdown) == 1
+    assert sum(m.value.count("| Symbol | Bedeutung |") for m in formeln.markdown) == 1
